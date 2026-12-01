@@ -1,0 +1,84 @@
+
+const int true = 1;
+const int false = 0;
+
+int readcount = 0;
+int writecount = 0;
+semaphore readcount_mux;
+semaphore writecount_mux;
+semaphore write_pending;
+semaphore wsem;
+semaphore rsem;
+
+void writer(int id)
+{
+    while (true)
+    {
+        if (random(100) > 1)
+            // consume in 0.01 probability
+            continue;
+
+        wait(writecount_mux);
+        writecount++;
+        if (writecount == 1)
+            wait(rsem);
+        signal(writecount_mux);
+        wait(wsem);
+
+        cout << "write " << "begin " << id << endl;
+        while (random(100) > 50); // slow down with 0.50 probability
+        cout << "write " << "end   " << id << endl;
+
+        signal(wsem);
+        wait(writecount_mux);
+        writecount--;
+        if (writecount == 0)
+            signal(rsem);
+        signal(writecount_mux);
+    }
+}
+
+void reader(int id)
+{
+    while (true)
+    {
+        if (random(100) > 99)
+            // consume in 0.99 probability
+            continue;
+
+        wait(write_pending);
+            wait(rsem);
+                wait(readcount_mux);
+                    readcount++;
+                    if (readcount == 1)
+                        wait(wsem);
+                signal(readcount_mux);
+            signal(rsem);
+        signal(write_pending);
+
+        cout << "read " << "begin " << id << endl;
+        while (random(100) > 50); // slow down with 0.50 probability
+        cout << "read " << "end   " << id << endl;
+
+        wait(readcount_mux);
+            readcount--;
+            if (readcount == 0)
+                signal(wsem);
+        signal(readcount_mux);
+    }
+}
+
+main()
+{
+    initialsem(readcount_mux   , 1);
+    initialsem(writecount_mux   , 1);
+    initialsem(write_pending   , 1);
+    initialsem(wsem, 1);
+    initialsem(rsem, 1);
+
+    cobegin
+    {
+        reader(0); reader(1); reader(2); reader(3); reader(4);
+        writer(5); writer(6); writer(7); writer(8); writer(9);
+    }
+}

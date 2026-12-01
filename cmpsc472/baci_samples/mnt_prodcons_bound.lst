@@ -1,0 +1,101 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: mnt_prodcons_bound.cm  Fri Sep 16 01:39:59 2022
+ line  pc
+   1    0  
+   2    0  monitor boundedbuffer
+   3    0  {
+   4    0      char buff[5];
+   5    0      int N, in, out, cnt;
+   6    0      condition notfull;
+   7    0      condition notempty;
+   8    0  
+   9    0      void append_item(char x)
+  10    1      {
+  11    1          int i;
+  12    1  
+  13    1          if (cnt == N)
+  14    5              waitc(notfull);
+  15    8          buff[in] = x;
+  16   13          in = (in + 1) % 5;
+  17   20          cnt++;
+  18   25  
+  19   25          cout << "append(" << x << ") : ";
+  20   29          cout << "[size = " << cnt << "]";
+  21   33          for (i = 0; i < cnt; i++)
+  22   47          {
+  23   47              cout << buff[(in + i + 1) % N] << ", ";
+  24   59          }
+  25   60          cout << endl;
+  26   61  
+  27   61          signalc(notempty);
+  28   63      }
+  29   65      void take_item(char& x)
+  30   66      {
+  31   66          int i;
+  32   66  
+  33   66          if (cnt == 0)
+  34   70              waitc(notempty);
+  35   73          x = buff[out];
+  36   79          out = (out + 1) % N;
+  37   86          cnt--;
+  38   91          cout << "take(" << x << ") : ";
+  39   95          cout << "[size = " << cnt << "]";
+  40   99          for (i = 0; i < cnt; i++)
+  41  113          {
+  42  113              cout << buff[(in + i + 1) % N] << ", ";
+  43  125          }
+  44  126          cout << endl;
+  45  127  
+  46  127          signalc(notfull);
+  47  129      }
+  48  131      init
+  49  131      {
+  50  131          N   = 5;
+  51  134          in  = 0;
+  52  137          out = 0;
+  53  140          cnt = 0;
+  54  143      }
+  55  144  }
+  56  144  
+  57  144  void produce_item() { }
+  58  145  void consume_item() { }
+  59  146  
+  60  146  const int true  = 1;
+  61  146  const int false = 0;
+  62  146  
+  63  146  void producer()
+  64  146  {
+  65  146      while (true)
+  66  148      {
+  67  148          if (random(10) > 5)
+  68  153              // consume in 0.5 probability
+  69  153              continue;
+  70  154  
+  71  154          produce_item();
+  72  157          append_item('a');
+  73  161      }
+  74  162  }
+  75  163  
+  76  163  void consumer()
+  77  163  {
+  78  163      while (true)
+  79  165      {
+  80  165          char x;
+  81  165  
+  82  165          if (random(10) > 5)
+  83  170              // consume in 0.5 probability
+  84  170              continue;
+  85  171  
+  86  171          take_item(x);
+  87  175          consume_item();
+  88  178      }
+  89  179  }
+  90  180  
+  91  180  main()
+  92  181  {
+  93  181      cobegin
+  94  182      {
+  95  182          producer();
+  96  185          consumer();
+  97  188      }
+  98  189  }

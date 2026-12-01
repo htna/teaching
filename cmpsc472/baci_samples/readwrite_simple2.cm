@@ -1,0 +1,36 @@
+
+const int true = 1;
+const int false = 0;
+
+semaphore mux;
+
+void writer(int id)
+{
+    while (true)
+    {
+        wait(mux);
+        cout << "write " << id << endl;
+        signal(mux);
+    }
+}
+
+void reader(int id)
+{
+    while (true)
+    {
+        wait(mux);
+        cout << "read  " << id << endl;
+        signal(mux);
+    }
+}
+
+main()
+{
+    initialsem(mux, 1);
+
+    cobegin
+    {
+        reader(0); reader(1); reader(2); reader(3); reader(4);
+        writer(5); writer(6); writer(7); writer(8); writer(9);
+    }
+}

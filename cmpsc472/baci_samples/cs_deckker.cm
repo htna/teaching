@@ -1,0 +1,65 @@
+
+int flag[2];
+int turn;
+
+const int true  = 1;
+const int false = 0;
+
+void process0()
+{
+    while (1)
+    {
+        flag[0] = true;
+        while (flag[1]) {
+            if (turn == 1) {
+                flag[0] = false;
+                while (turn == 1);
+                    // do nothing
+                flag[0] = true;
+            }
+        }
+
+        cout << "p0 : ";
+        cout << "critical ";
+        cout << "section";
+        cout << endl;
+
+        turn = 1;
+        flag[0] = false;
+    }
+}
+
+void process1()
+{
+    while (1)
+    {
+        flag[1] = true;
+        while (flag[0]) {
+            if (turn == 0) {
+                flag[1] = false;
+                while (turn == 0);
+                // do nothing
+                flag[1] = true;
+            }
+        }
+
+        cout << "p 1: ";
+        cout << "critical ";
+        cout << "section";
+        cout << endl;
+
+        turn = 0;
+        flag[1] = false;
+    }
+}
+
+main() 
+{
+    flag[0] = 0;
+    flag[1] = 0;
+    cobegin 
+    { 
+        process0(); process1();
+    } 
+    cout << " all finished " << endl; 
+}

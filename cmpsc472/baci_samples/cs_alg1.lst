@@ -1,0 +1,46 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: cs_alg1.cm  Mon Sep 12 21:53:19 2022
+ line  pc
+   1    0  
+   2    0  int turn = 0;
+   3    0  
+   4    0  void process0()
+   5    0  {
+   6    0      while (1)
+   7    2      {
+   8    2          while (turn != 0);
+   9    7              // do nothing
+  10    7  
+  11    7          cout << "p0 : ";
+  12    8          cout << "critical ";
+  13    9          cout << "section";
+  14   10          cout << endl;
+  15   11  
+  16   11          turn = 1;
+  17   14      }
+  18   15  }
+  19   16  
+  20   16  void process1()
+  21   16  {
+  22   16      while (1)
+  23   18      {
+  24   18          while (turn != 1);
+  25   23              // do nothing
+  26   23  
+  27   23          cout << "p 1: ";
+  28   24          cout << "critical ";
+  29   25          cout << "section";
+  30   26          cout << endl;
+  31   27  
+  32   27          turn = 0;
+  33   30      }
+  34   31  }
+  35   32  
+  36   32  main() 
+  37   33  { 
+  38   33      cobegin 
+  39   34      { 
+  40   34          process0(); process1();
+  41   40      } 
+  42   41      cout << " all finished " << endl; 
+  43   43  }

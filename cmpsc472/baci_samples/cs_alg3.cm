@@ -1,0 +1,48 @@
+
+int flag[2];
+
+void process0()
+{
+    while (1)
+    {
+        flag[0] = 1;
+        while (flag[1]);
+            // do nothing
+        flag[0] = 1;
+
+        cout << "p0 : ";        // process will be blocked => deadlock
+        cout << "critical ";    // process will be blocked => deadlock
+        cout << "section";      // process will be blocked => deadlock
+        cout << endl;           // process will be blocked => deadlock
+
+        flag[0] = 0;
+    }
+}
+
+void process1()
+{
+    while (1)
+    {
+        flag[1] = 1;
+        while (flag[0]);
+            // do nothing
+
+        cout << "p 1: ";        // process will be blocked => deadlock
+        cout << "critical ";    // process will be blocked => deadlock
+        cout << "section";      // process will be blocked => deadlock
+        cout << endl;           // process will be blocked => deadlock
+
+        flag[1] = 0;
+    }
+}
+
+main() 
+{
+    flag[0] = 0;
+    flag[1] = 0;
+    cobegin 
+    { 
+        process0(); process1();
+    } 
+    cout << " all finished " << endl; 
+}

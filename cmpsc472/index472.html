@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>CMPSC 472</title>
+    </head>
+<body>
+    <center><font size="5">
+        <strong>CMPSC 472 -
+        Operating System Concepts<br />
+        Fall 2026</strong>
+    </font></center>
+    <hr />
+    <p><font size="4">
+        <strong>Instructor</strong>
+    </font></p>
+    <p>
+        Hyuntae Na, Ph.D., htna at psu dot edu, <a href="https://h3turing.cs.hbg.psu.edu/~hzn17">https://h3turing.cs.hbg.psu.edu/~hzn17</a><br />
+        Office: W255C, 717-948-6438<br />
+        Office hours: Tue/Thu 6:00 - 7:00 PM, Wed 3:00 - 5:00 PM, or by appointment <br />
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>TA Office hours</strong></font><br />
+        <ul>
+            <li>Sriya Kummamuru</li>
+            <li><font color="black">Mon 4:30 - 5:30 PM, SUN lab</font></li>
+            <li><font color="black">Tue 2:00 - 3:00 PM, SUN lab</font></li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Meeting</strong></font><br />
+        <ul>
+            <li><strong>Section 001</strong>: Tue/Thu 3:05PM - 4:20PM, Olmsted Bldg E247</li>
+            <li><strong>Section 002</strong>: Tue/Thu 4:35PM - 5:50PM, Olmsted Bldg E247</li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Course Information</strong></font><br />
+        <ul>
+            <li><a href="cs472f26-syllabus.pdf">Course Syllabus</a> (final version will be updated)</li> 
+            <li><a href="http://cs.hbg.psu.edu/additional-syllabus-info">Additional Information for Syllabus</a></li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Textbook</strong></font><br />
+        <ul>
+            <li>Abraham Silberscatz, Peter B. Galvin, Greg Gagne,
+                <i>Operating System Concepts</i> (10th Edition), Wiley, ISBN: 1119800366.
+                <!--
+                ( <a href="https://psu.bncollege.com/c/Operating-Systems-Internals-and-Design-Principles/p/MBS_2253379_dg?currentCampus=441">PennState Bookstore</a>
+                , <a href="https://www.amazon.com/Operating-System-Concepts-Abraham-Silberschatz/dp/1119800366">Amazon</a> )
+                -->
+                (previous version is accepted)
+            </li>
+            <li>William Stallings,
+                <i>Operating Systems: Internals and Design Principles</i> (9th Edition), Pearson, ISBN: 0134670957
+                (refrence)
+            </li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Class Announcements</strong></font>
+        <table>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[09/15]</font>&nbsp;</td><td>
+                    I will give online lectures between 9/15 and 9/26.<br />
+                    Recorded lectures will be uploaded to Canvas Media tap on 9/16, 9/18, 9/23, and 9/25.<br />
+                    If you have questions regarding the lecture contents, send email to me or add a discussion on the Canvas Discussion tap.
+                </td>
+            </tr>
+-->
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W05b-09/24]</font>&nbsp;</td><td>
+                    <b>Exam 1</b> will be at Tuesday, October 6, <s><font color="red">Thursday, October 1,</font></s> 2026.
+                    <br /> * Study guide ( <a href="exam1-guide.pdf">link</a> )
+                    <br /> * Updated practice exam ( <a href="exam1-practice.pdf">link</a> for correction of problem 6 )
+                    <br /> * You can use <b>1-page hand-written reference sheet</b> (letter size, both side).
+                             I will collect them to see if you have hand-written one, and return back when I give the exam back to you.
+                             If your reference sheet has <font color="red">partially or fully printed parts in each page, you will get -20 points penalty per page</font>: -20 points for one side, and -40 points for both sides.
+                    <br /> * <font color="red">No-calculator</font> is allowed.
+                    <br /> * <font color="red">I will not allow taking the exam in a different section</font> unless I approve it before the exam;
+                            it can be considered that you do not take that exam;
+                            you may lose points if I do not approve it.
+                            In other words, if you are in section 1, then you should come to section 1 for exam; if you are in section 2, then you should come to section 2 for exam.
+                    <br /> The statistics of exam-1:<br />
+                    <img src="exam-1.png" width="400" />
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[11/13]</font>&nbsp;</td><td>
+                    <b>Exam 2</b> will be on Thursday, November 19, 2026.
+                    <br /> * Study guide ( <a href="exam2-guide.pdf">link</a> )
+                    <br /> * Updated practice exam ( <a href="exam2-practice.pdf">link</a> )
+                    <br /> * You can use <b>1-page hand-written reference sheet</b> (letter size, both side).
+                             I will collect them to see if you have hand-written one, and return back when I give the exam back to you.
+                             If your reference sheet has <font color="red">partially or fully printed parts in each page, you will get -20 points penalty per page</font>: -20 points for one side, and -40 points for both sides.
+                    <br /> * <font color="red">No-calculator</font> is allowed.
+                    <br /> * <font color="red">I will not allow taking the exam in a different section</font> unless I approve it before the exam;
+                            it can be considered that you do not take that exam;
+                            you may lose points if I do not approve it.
+                            In other words, if you are in section 1, then you should come to section 1 for exam; if you are in section 2, then you should come to section 2 for exam.
+<!--
+                    <font color="blue">
+                    <br />* Solution to the practice problem:
+                    <br />1. True, True
+                    <br />2. No, Yes, Yes, Yes, No
+                    <br />3. 1, 2
+                    <br />4. wait(max_capacity); signal(customer_ready); signal(leave_chair); signal(payment); wait(haircut); signal(chair_available); signal(receipt);
+                    <br />5. Yes
+                    <br />6. No, Yes
+                    <br />7. Yes, No, Yes
+                    <br />8. Look at the note
+                    <br />9. Look at the note
+                    </font>
+-->
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[11/24]</font>&nbsp;</td>
+                <td> <b>Student Educational Experience Questionnaire (SEEQ)</b>: <a href="https://seeq-student.k8s.psu.edu/SEEQ">https://seeq-student.k8s.psu.edu/SEEQ</a>
+                    <br /> If >80% of you finish SEEQ before 12/14,
+                    <br /> then I will add 1% to your average grades for all of you.                    
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[11/20]</font>&nbsp;</td>
+                <td> The statistics of exam-2:<br />
+                    <img src="exam-2.png" width="400" /><br />
+                    * I may use a way of filling gap between exam-1 and exam-2 (such as giving you 5 points in my internal record, using curve when determining the letter grades, or other).
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[12/09]</font>&nbsp;</td>
+                <td><strong>Final</strong>
+                    <br /><b>Section 001 and 002</b>
+                    <br />* Date: 12/16/2025, Tuesday
+                    <br />* Time: 2:00 PM - 3:50 PM (section 001), 4:00 PM - 5:50 PM (section 002)
+                    <br />* Room: Olmsted Bldg E315
+                    <br /><b>Study guide</b>
+                    <br />* Final exam is cumulative. It cover all topics.
+                    <br />* <a href="exam1-guide.pdf">exam1-guide.pdf</a>
+                    <br />* <a href="exam2-guide.pdf">exam2-guide.pdf</a>
+                    <br />* <a href="exam3-guide.pdf">exam3-guide.pdf</a>
+                    <br /><b>Notice</b>
+                    <br />* You can use <b>3-page hand-written reference sheets</b> (letter size, both side).
+                            You can reuse the reference sheets you used in exam-1 and exam-2.
+                            <font color="red">If you use partially (or full) printed reference sheets, you will lose 10 points per page.</font> If you somehow used (partially) printed reference sheet, you should re-write them all to avoid -10 point/page penalty.
+                    <br />* <b>All calculation can be done in hand</b> if there is a problem for calculation. However, you are <b>allowed to bring a basic calculator</b> in exam, which have only +, -, *, / operations with decimal points.
+                            Using a <font color="red">cellular phone or an advanced calculator, such as a scientific calculator, is not allowed</font>.
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[12/19]</font>&nbsp;</td>
+                <td> The statistics of final exam:<br />
+                    <img src="exam-3.png" width="400" />
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[__/__]</font>&nbsp;</td><td>
+                </td>
+            </tr>
+-->
+        </table>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Project and Homework Assignments</strong></font>
+        <table>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W03a-09/08]</font>&nbsp;</td>
+                <td><b>Homework #1</b>
+                    <br />Due: Tuesday, 9/15.
+                    <!--<br />Note: In problem 5, assume "<font color="red">3-bits for the offset</font>" because it extends problem 4.-->
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W05a-09/22]</font>&nbsp;</td>
+                <td><b>Homework #2</b>
+                    <br /> Due: Tuesday, 09/29.
+                    <br /> Typo:
+                    <br /> * 3. [10] How many times does the following program print "<font color="red">Enjoy!</font>", assuming all forks are successful?
+                    <br /> * 5. [<font color="red">30</font>] Consider the following program, and assume all forks are successful:
+<!--
+                    <br /> Its solutino will be posted on 10/8.
+                    <br /> Note:
+                    <br /> * solution: <a href="hw2-sol.pdf">pdf</a>
+-->
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W09b-10/22]</font>&nbsp;</td>
+                <td><b>Homework #3</b>
+                    <br /> Due: Wednesday, Oct 29.
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[11/21]</font>&nbsp;</td>
+                <td><b>Homework #4</b>
+                    <br /> Due: Thursday, Dec 5.
+                    <br /> <b>Note:</b>
+                    <br /> * You can create functions of Queen(), OldPeddler(), Huntsman(), SnowWhite(), Dwarf(int id) functions,
+                             instead of creating Queen(), OldPeddler(), Huntsman(), SnowWhite(), Dwarf1(), Dwarf2(), Dwarf3() functions.
+                    <br /> * Do not use "atomic" in baci. Create your own mutex using semaphore.
+                    <br /> * If you do the assignment individually, you will get +3 extra points.
+                    <br /> * If you do the assignment in a group (two members), there will be no penalty.
+                             However, only one member should submit the assignment;
+                             if two different versions are submitted by each member, then grader will use the lower grade one.
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[11/15]</font>&nbsp;</td>
+                <td><a href="hw4.html">Homework #4</a><br />
+                    Due: Wednesday, 11/29/2023.
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[10/21]</font>&nbsp;</td>
+                <td><a href="hw4.html">Homework #4</a><br />
+                    Due: Tuesday, Nov 8th.
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[__/__]</font>&nbsp;</td>
+                <td></td>
+            </tr>
+-->
+        </table>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Lecture Notes and Sample Sources</strong></font><br />
+        <table>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W01a-08/25]</font>&nbsp;</td><td>
+                    Lecture 1 - Operating System Overview
+                    ( <a href="Lecture01-OSOverview-AtoE.pdf">note-1 (A-E)</a>
+                    , <a href="Lecture01-OSOverview-FtoH.pdf">note-1 (F-H)</a>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W03b-09/10]</font>&nbsp;</td><td>
+                    Lecture 2 - Processes and Threads
+                    ( <a href="Lecture02-ProcessThread.pdf">note</a>
+                    , <a href="Lecture02-ProcessThread-fork.cxx">fork.cxx</a>
+                    , <a href="Lecture02-ProcessThread-wait.cxx">wait.cxx</a>
+                    , <a href="Lecture02-ProcessThread-zombie.cxx">zombie.cxx</a>
+                    , <a href="Lecture02-ProcessThread-orphan.cxx">orphan.cxx</a>
+                    , <a href="Lecture02-ProcessThread-exec-ls.cxx"  >exec-ls.cxx</a>
+                    , <a href="Lecture02-ProcessThread-exec-echo.cxx">exec-echo.cxx</a>
+                    , <a href="Lecture02-ProcessThread-pthreadtest.cxx">pthreadtest.cxx</a>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W06a-09/29]</font>&nbsp;</td><td>
+                    Lecture 3 - Processes Synchronization and Concurrency
+                    ( <a href="Lecture03-ProcessSyncConcurr-1.pdf">note-1</a>
+                    , <a href="Lecture03-ProcessSyncConcurr-2.pdf">note-2</a>
+                    , <a href="Lecture03-ProcessSyncConcurr-3.pdf">note-3</a>
+                    , <a href="Lecture03b-BACI.pdf">note-BACI</a>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W09a-10/20]</font>&nbsp;</td><td>
+                    Lecture 4 - Processes Synchronization and Concurrency - BACI
+                    ( <a href="Lecture04-ProcessSyncConcurr-BACI.pdf">note</a>
+                    , <a href="../cmpsc472.baci/examples.html">example link</a>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W11a-11/03]</font>&nbsp;</td><td>
+                    Lecture 5 - Processes Synchronization and Concurrency
+                    ( <a href="Lecture05-ProcessSyncConcurr.pdf">note</a>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W12b-11/12]</font>&nbsp;</td><td>
+                    Lecture 6 - Processor Scheduling
+                    ( <a href="Lecture06-Scheduling.pdf">note</a>
+                    )
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="100" align="right" valign="top"><font color="#ff0000">[W14a-12/02]</font>&nbsp;</td><td>
+                    Lecture 7 - Memory Management
+                    ( <a href="Lecture07-MemoryManagement.pdf">note</a>
+                    )
+                </td>
+            </tr>
+
+<!--
+            <tr>
+                <td width="90" align="right" valign="top"><font color="#ff0000">[09/13]</font>&nbsp;</td><td>
+                    Creating Orphan Process ( <a href="syscall_orphan.cxx">syscall_orphan.cxx</a> )
+                </td>
+            </tr>
+            <tr>
+                <td width="90" align="right" valign="top"><font color="#ff0000">[09/27]</font>&nbsp;</td><td>
+                    Helloworld BACI ( <a href="helloworld.cm">helloworld.cm</a> )<br />
+                    Critical Section Algorithms
+                    ( <a href="cs_alg1.cm">cs_alg1.cm</a>
+                    , <a href="cs_alg1.cm">cs_alg2.cm</a>
+                    , <a href="cs_alg1.cm">cs_alg3.cm</a>
+                    , <a href="cs_alg1.cm">cs_alg4.cm</a>
+                    , <a href="cs_deckker.cm">cs_deckker.cm</a>
+                    , <a href="cs_peterson.cm">cs_peterson.cm</a>
+                    )<br />
+                </td>
+            </tr>
+            <tr>
+                <td width="90" align="right" valign="top"><font color="#ff0000">[10/04]</font>&nbsp;</td><td>
+                    Semaphore samples
+                    ( <a href="sem_binary.cm"          >sem_binary.cm          </a>
+                    , <a href="sem_binary.cm"          >sem_binary.cm          </a>
+                    , <a href="sem_prodcons_bound.cm"  >sem_prodcons_bound.cm  </a>
+                    , <a href="sem_prodcons_unbound.cm">sem_prodcons_unbound.cm</a>
+                    )<br />
+                </td>
+            </tr>
+<!--
+            <tr>
+                <td width="90" align="right" valign="top"><font color="#ff0000">[w___-__/__]</font>&nbsp;</td><td>
+                </td>
+            </tr>
+-->
+        </table>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Useful Information</strong></font>
+        <ul>
+            <li><strong>University updates COVID protocols, resources</strong>
+                ( <a href="https://www.psu.edu/news/campus-life/story/university-updates-covid-protocols-resources/">link</a> )
+            </li>
+            <li><strong>BACI Documentation</strong><br />
+                BACI is a set of programs for doing concurrent programming.
+                It is installed on the SUN workstations and is available for many other platforms.
+                It is also available at <a href=http://inside.mines.edu/~tcamp/baci/baci_index.html>http://inside.mines.edu/~tcamp/baci/baci_index.html</a> if you want to download a copy for home.<br />
+                <br />
+                The following documentation is available for BACI. <br />
+                <ol>
+                <li> <a href="../cmpsc472.baci/cmimi.pdf">C-- PCODE compiler 
+                     </a> User's Guide
+                <li> <a href="../cmpsc472.baci/guidepas.pdf">Pascal PCODE compiler 
+                     </a>User's Guide 
+                <li> <a href="../cmpsc472.baci/pcodefile.pdf">Anatomy of a PCODE File</a> 
+                <li> <a href="../cmpsc472.baci/disasm.pdf">PCODE disassembler
+                     </a>User's Guide 
+                <li> <a href="../cmpsc472.baci/bacidocpdf.tar.gz"> All Documentation </a>
+                     (a gzipped tar file, including compilation instructions) 
+                </ol>
+            </li>
+
+            <li><strong> BACI GUI </strong><br />
+                There is a GUI for BACI that was designed to make debugging easier.
+                You can find more information here: <a href="http://cs.hbg.psu.edu/~null/baci/">cs.hbg.psu.edu/~null/baci/</a>
+            </li>
+
+            <li><strong> BACI Information and Examples </strong><br />
+                <ul>
+                <li><a href="../cmpsc472.baci/about-baci.html">About BACI</a> <br>
+                    Provides an explanation of what BACI is, how it was developed and links to where you can find more information (compilers, documentation, etc.)
+                </li>
+                <li> <a href="../cmpsc472.baci/install-baci.html">Installing Baci</a><br>
+                    Download and install the files you will need to use BACI if you choose to use BACI on your home PC.
+                </li>
+                <li> <a href="../cmpsc472.baci/using-baci.html">Using Baci</a><br>
+                    The information you will need in order to use BACI to compile, debug and run BACI programs on your system.
+                </li>
+                <li> BACI Syntax<br>
+                    BACI uses either a Pascal-like syntax or a modified version of C++ (called C--) for program development.
+                    Regarding the C-- syntax: there are a few modifications and simplifications of C++, as well as some additional features added for concurrent processing.
+                    The following syntax information is for the C-- syntax.
+                    If you wish to use the Pascal syntax, see the documentation.
+                    <ul>
+                    <li> <a href="../cmpsc472.baci/general-syntax.html">General Syntax</a> </li>
+                    <li> <a href="../cmpsc472.baci/concurrency.html">Concurrency</a> </li>
+                    <li> <a href="../cmpsc472.baci/semaphores.html">Semaphores</a> </li>
+                    <li> <a href="../cmpsc472.baci/monitors.html">Monitors</a> </li>
+                    <li> <a href="../cmpsc472.baci/strings.html">Strings</a> </li>
+                    </ul>
+                </li>
+                <li> <a href="../cmpsc472.baci/examples.html">Example Programs</a><br>
+                    A collection of BACI programs (in C-- syntax) which demonstrates many of the simple concurrency, mutual exclusion and synchronization concepts covered in class.
+                </li>
+                </ul>
+            </li>
+            <li>Putty (<a href="https://the.earth.li/~sgtatham/putty/latest/w64/putty.exe">link</a>) ,
+                MobaXterm (<a href="https://mobaxterm.mobatek.net/">link</a>)
+            </li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Interesting Links</strong></font>
+        <ul>
+            <li> OSes that can be used in a class:<br />
+                <ul>
+                    <li><b>xv6   </b> - usually the best overall choice for OS classes. It is a small Unix-like teaching operating system from MIT, with readable C code and implementations of processes, system calls, scheduling, virtual memory, file systems, and traps/interrupts.</li>
+                    <li><b>Pintos</b> - designed specifically for OS courses. Can be used to implement threads, scheduling, user programs, virtual memory, and file systems.</li>
+                    <li><b>Nachos</b> - another classic instructional OS used in university courses. It is very good pedagogically, though older than xv6/Pintos.</li>
+                    <li><b>MINIX </b> - historically important and microkernel-based. It is more realistic and larger than xv6, but useful if specifically want to learn microkernel architecture.</li>
+                </ul>
+            </li>
+            <li> <a href="http://blog.regehr.org/archives/164">Why Take an Operating Systems Course?</a>
+            </li>
+            <li> <a href="http://www.osnews.com/story/2691">How to Build Your Own OS</a>
+            </li>
+            <li> <a href="https://code.google.com/archive/p/pssav/">Process Scheduling Simulation, Analyzer, and Visualization</a>
+                 An application for simulating process scheduling
+            </li>
+            <li> <a href="http://www.howtogeek.com/115229/htg-explains-why-linux-doesnt-need-defragmenting/">Why doesn't Linux need defragmenting?</a> 
+            </li>
+            <li> <a href="http://catless.ncl.ac.uk/Risks/19.49.html">Mars Pathfinder information</a>
+                Turns out a glitch on the Mars Pathfinder arose because
+                the OS, WindRiver's VxWorks, developed a mutual-exclusion 
+                problem: A low-priority function (recording weather) 
+                interfered with the system's multitasking schedule.  The 
+                system couldn't finish all the tasks it
+                needed to, missed a real-time deadline, and then shut 
+                itself down.
+            </li>
+            <li> <a href="http://www.compsci.hunter.cuny.edu/~sweiss/resources.php">Stewart's Resource Page</a>
+                 A useful set of resources for the computer science major, including tutorials on a variety of topics.
+            </li>
+            <li> <a href="http://www.computerjobs.com">Computer Jobs</a>
+                 Updated hourly; can search by state
+            </li>
+            <li> <a href="http://www.computer-books.us/">Free OnLine Computer Books</a>Includes C++, C#, PHP, Python,
+                 Awk, C, Linux, Perl, SQL, and PostScript books
+            </li>
+            <li> <a href="http://www.lege.com/unix-nt">NT vs. UNIX</a> A
+                 really good article about their respective qualities and
+                 problems, including an explanation of why Microsoft was using 
+                 Solaris instead of NT... 
+            </li>
+            <li> <a href="http://www.cs.utexas.edu/users/EWD/">The Manuscripts of Edsger Dijkstra</a>
+            </li>
+            <li> <a href="https://www.cs.utexas.edu/users/EWD/transcriptions/EWD13xx/EWD1303.html">My Recollections of OS Design</a> More from Dijkstra
+            </li>
+            <li> <a href="http://denninginstitute.com/workbenches/">CNE Workbenches</a>
+                 Animated, interactive workbenches illustrating various comp sci
+                 concepts
+            </li>
+            <li> <a href="http://www.ontko.com/moss/">MOSS</a> Modern
+                 Operating Systems Simulators: A collection of Java-based
+                 simulators designed for students and instructors.
+            </li>
+            <li> <a href="http://users.csc.calpoly.edu/~jdalbey/SWE/Papers/THERAC25.html">
+                 The Therac-25 </a> as an example of the importance of the
+                 critical section problem
+            </li>
+            <li> <a href="http://en.wikipedia.org/wiki/2003_North_America_blackout">
+                 The North American Blackout of 2003</a> caused by a common race
+                 condition in the OS.
+            </li>
+        </ul>
+    </p>
+
+    <!------------------------------------------------------------------------------------------>
+    <p>
+        <font size="4"><strong>Fun Stuff</strong></font>
+        <ul>
+            <li>Flying Spaghetti Monster. From <a href="https://www.etsy.com/listing/1161659101/flying-spaghetti-monster-pastafarian-he">https://www.etsy.com/</a><br />
+                <img src="FIG/FSM.png" style="width: 300px;"/><br />
+            </li>
+            <li><a href="https://youtu.be/S8o5xu7ecfs?t=76">YouTube: Beachcombing - Spaghetti Monster</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Flying_Spaghetti_Monster">Wikipedia: Flying Spaghetti Monster</a></li>
+        </ul>
+    </p>
+    <!------------------------------------------------------------------------------------------>
+</body>
+</html>

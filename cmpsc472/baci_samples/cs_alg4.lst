@@ -1,0 +1,58 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: cs_alg4.cm  Tue Sep 13 13:31:28 2022
+ line  pc
+   1    0  
+   2    0  int flag[2];
+   3    0  
+   4    0  void process0()
+   5    0  {
+   6    0      int i;
+   7    0      while (1)
+   8    2      {
+   9    2          flag[0] = 1;
+  10    7          while (flag[1])
+  11   12          {
+  12   12              flag[0] = 0;
+  13   17              flag[0] = 1;
+  14   22          }
+  15   23  
+  16   23          cout << "p0 : ";
+  17   24          cout << "critical ";
+  18   25          cout << "section";
+  19   26          cout << endl;
+  20   27  
+  21   27          flag[0] = 0;
+  22   32      }
+  23   33  }
+  24   34  
+  25   34  void process1()
+  26   34  {
+  27   34      int i;
+  28   34      while (1)
+  29   36      {
+  30   36          flag[1] = 1;
+  31   41          while (flag[0])
+  32   46          {
+  33   46              flag[1] = 0;
+  34   51              flag[1] = 1;
+  35   56          }
+  36   57  
+  37   57          cout << "p 1: ";
+  38   58          cout << "critical ";
+  39   59          cout << "section";
+  40   60          cout << endl;
+  41   61  
+  42   61          flag[1] = 0;
+  43   66      }
+  44   67  }
+  45   68  
+  46   68  main() 
+  47   69  {
+  48   69      flag[0] = 0;
+  49   74      flag[1] = 0;
+  50   79      cobegin 
+  51   80      { 
+  52   80          process0(); process1();
+  53   86      } 
+  54   87      cout << " all finished " << endl; 
+  55   89  }

@@ -1,0 +1,51 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: cs_alg3.cm  Mon Sep 12 21:53:19 2022
+ line  pc
+   1    0  
+   2    0  int flag[2];
+   3    0  
+   4    0  void process0()
+   5    0  {
+   6    0      while (1)
+   7    2      {
+   8    2          flag[0] = 1;
+   9    7          while (flag[1]);
+  10   13              // do nothing
+  11   13          flag[0] = 1;
+  12   18  
+  13   18          cout << "p0 : ";        // process will be blocked => deadlock
+  14   19          cout << "critical ";    // process will be blocked => deadlock
+  15   20          cout << "section";      // process will be blocked => deadlock
+  16   21          cout << endl;           // process will be blocked => deadlock
+  17   22  
+  18   22          flag[0] = 0;
+  19   27      }
+  20   28  }
+  21   29  
+  22   29  void process1()
+  23   29  {
+  24   29      while (1)
+  25   31      {
+  26   31          flag[1] = 1;
+  27   36          while (flag[0]);
+  28   42              // do nothing
+  29   42  
+  30   42          cout << "p 1: ";        // process will be blocked => deadlock
+  31   43          cout << "critical ";    // process will be blocked => deadlock
+  32   44          cout << "section";      // process will be blocked => deadlock
+  33   45          cout << endl;           // process will be blocked => deadlock
+  34   46  
+  35   46          flag[1] = 0;
+  36   51      }
+  37   52  }
+  38   53  
+  39   53  main() 
+  40   54  {
+  41   54      flag[0] = 0;
+  42   59      flag[1] = 0;
+  43   64      cobegin 
+  44   65      { 
+  45   65          process0(); process1();
+  46   71      } 
+  47   72      cout << " all finished " << endl; 
+  48   74  }

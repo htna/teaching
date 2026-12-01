@@ -1,0 +1,56 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: cs_peterson.cm  Mon Sep 12 22:45:19 2022
+ line  pc
+   1    0  
+   2    0  int flag[2];
+   3    0  int turn;
+   4    0  
+   5    0  const int true  = 1;
+   6    0  const int false = 0;
+   7    0  
+   8    0  void process0()
+   9    0  {
+  10    0      while (true)
+  11    2      {
+  12    2          flag[0] = true;
+  13    7          turn = 1;
+  14   10          while (flag[1] && turn == 1);
+  15   20              // do nothing
+  16   20  
+  17   20          cout << "p0 : ";
+  18   21          cout << "critical ";
+  19   22          cout << "section";
+  20   23          cout << endl;
+  21   24  
+  22   24          flag[0] = false;
+  23   29      }
+  24   30  }
+  25   31  
+  26   31  void process1()
+  27   31  {
+  28   31      while (1)
+  29   33      {
+  30   33          flag[1] = true;
+  31   38          turn = 0;
+  32   41          while (flag[0] && turn == 0);
+  33   51          // do nothing
+  34   51  
+  35   51          cout << "p 1: ";
+  36   52          cout << "critical ";
+  37   53          cout << "section";
+  38   54          cout << endl;
+  39   55  
+  40   55          flag[1] = false;
+  41   60      }
+  42   61  }
+  43   62  
+  44   62  main() 
+  45   63  {
+  46   63      flag[0] = 0;
+  47   68      flag[1] = 0;
+  48   73      cobegin 
+  49   74      { 
+  50   74          process0(); process1();
+  51   80      } 
+  52   81      cout << " all finished " << endl; 
+  53   83  }

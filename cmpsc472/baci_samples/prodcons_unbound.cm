@@ -1,0 +1,54 @@
+
+const int true = 1;
+const int false = 0;
+
+int queue_size;
+void append_item()
+{
+    queue_size++;
+    cout << "[queue_size = " << queue_size << "] : append in item into queue." << endl;
+}
+void take_item()
+{
+    queue_size--;
+    cout << "[queue_size = " << queue_size << "] : take an item from queue." << endl;
+}
+void produce_item() { }
+void consume_item() { }
+
+void producer()
+{
+    while (true)
+    {
+        if (random(10) > 5)
+            // consume in 0.5 probability
+            continue;
+
+        produce_item();
+        append_item();
+    }
+}
+
+void consumer()
+{
+    while (true)
+    {
+        if (random(10) > 4)
+            // consume in 0.4 probability
+            continue;
+
+        take_item();
+        consume_item();
+    }
+}
+
+main()
+{
+    queue_size = 0;
+
+    cobegin
+    {
+        producer();
+        consumer();
+    }
+}

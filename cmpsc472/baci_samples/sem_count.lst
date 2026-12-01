@@ -1,0 +1,52 @@
+BACI System: C-- to PCODE Compiler in C, 11:30   1 Oct 2012
+Source file: sem_count.cm  Tue Sep 13 02:03:54 2022
+ line  pc
+   1    0  
+   2    0  const int true  = 1;
+   3    0  const int false = 0;
+   4    0  
+   5    0  semaphore sem;
+   6    0  
+   7    0  int process_in_cs[5];
+   8    0  
+   9    0  atomic void print_cs(int n)
+  10    0  {
+  11    0      int i, cnt;
+  12    0      cnt = 0;
+  13    3      cout << "P" << n << " : CS status [ ";
+  14    7      for (i = 0; i < 5; i++)
+  15   21      {
+  16   21          if (process_in_cs[i]) { cout << i << " "; cnt++; }
+  17   34          else                  { cout << "  "; }
+  18   36      }
+  19   37      cout << "]  <- " << cnt << " processes" << endl;
+  20   42  }
+  21   43  
+  22   43  void process(int n)
+  23   43  {
+  24   43      while (true)
+  25   45      {
+  26   45          wait(sem);
+  27   47          process_in_cs[n] = true;
+  28   52          print_cs(n);
+  29   56          process_in_cs[n] = false;
+  30   61          signal(sem);
+  31   63      }
+  32   64  }
+  33   65  
+  34   65  main()
+  35   66  {
+  36   66      int i;
+  37   66      for (i = 0; i < 5; i++)
+  38   80          process_in_cs[i] = false;
+  39   86      initialsem(sem, 3);
+  40   89  
+  41   89      cobegin
+  42   90      {
+  43   90          process(0);
+  44   94          process(1);
+  45   98          process(2);
+  46  102          process(3);
+  47  106          process(4);
+  48  110      }
+  49  111  }

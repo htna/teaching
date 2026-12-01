@@ -1,0 +1,98 @@
+
+monitor boundedbuffer
+{
+    char buff[5];
+    int N, in, out, cnt;
+    condition notfull;
+    condition notempty;
+
+    void append_item(char x)
+    {
+        int i;
+
+        if (cnt == N)
+            waitc(notfull);
+        buff[in] = x;
+        in = (in + 1) % 5;
+        cnt++;
+
+        cout << "append(" << x << ") : ";
+        cout << "[size = " << cnt << "]";
+        for (i = 0; i < cnt; i++)
+        {
+            cout << buff[(in + i + 1) % N] << ", ";
+        }
+        cout << endl;
+
+        signalc(notempty);
+    }
+    void take_item(char& x)
+    {
+        int i;
+
+        if (cnt == 0)
+            waitc(notempty);
+        x = buff[out];
+        out = (out + 1) % N;
+        cnt--;
+        cout << "take(" << x << ") : ";
+        cout << "[size = " << cnt << "]";
+        for (i = 0; i < cnt; i++)
+        {
+            cout << buff[(in + i + 1) % N] << ", ";
+        }
+        cout << endl;
+
+        signalc(notfull);
+    }
+    init
+    {
+        N   = 5;
+        in  = 0;
+        out = 0;
+        cnt = 0;
+    }
+}
+
+void produce_item() { }
+void consume_item() { }
+
+const int true  = 1;
+const int false = 0;
+
+void producer()
+{
+    while (true)
+    {
+        if (random(10) > 5)
+            // consume in 0.5 probability
+            continue;
+
+        produce_item();
+        append_item('a');
+    }
+}
+
+void consumer()
+{
+    while (true)
+    {
+        char x;
+
+        if (random(10) > 5)
+            // consume in 0.5 probability
+            continue;
+
+        take_item(x);
+        consume_item();
+    }
+}
+
+main()
+{
+    cobegin
+    {
+        producer();
+        consumer();
+    }
+}

@@ -1,0 +1,53 @@
+
+const int true = 1;
+const int false = 0;
+
+int readcount = 0;
+semaphore readcount_mux;
+semaphore write_mux;
+
+void writer(int id)
+{
+    while (true)
+    {
+        wait(write_mux);
+        cout << "write " << "begin " << id << endl;
+        while (random(100) > 50); // slow down with 0.50 probability
+        cout << "write " << "end   " << id << endl;
+        signal(write_mux);
+    }
+}
+
+void reader(int id)
+{
+    while (true)
+    {
+        wait(readcount_mux);
+        readcount++;
+        if (readcount == 1)
+            wait(write_mux);
+        signal(readcount_mux);
+
+        cout << "read " << "begin " << id << endl;
+        while (random(100) > 50); // slow down with 0.50 probability
+        cout << "read " << "end   " << id << endl;
+
+        wait(readcount_mux);
+        readcount--;
+        if (readcount == 0)
+            signal(write_mux);
+        signal(readcount_mux);
+    }
+}
+
+main()
+{
+    initialsem(readcount_mux, 1);
+    initialsem(write_mux, 1);
+
+    cobegin
+    {
+        reader(0); reader(1); reader(2); reader(3); reader(4);
+        writer(5); writer(6); writer(7); writer(8); writer(9);
+    }
+}

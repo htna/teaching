@@ -1,0 +1,38 @@
+
+const int true = 1;
+const int false = 0;
+
+semaphore read;
+semaphore write;
+
+void writer(int id)
+{
+    while (true)
+    {
+        wait(write);
+        cout << "write " << id << endl;
+        signal(read);
+    }
+}
+
+void reader(int id)
+{
+    while (true)
+    {
+        wait(read);
+        cout << "read  " << id << endl;
+        signal(write);
+    }
+}
+
+main()
+{
+    initialsem(read, 1);
+    initialsem(write, 0);
+
+    cobegin
+    {
+        reader(0); reader(1); reader(2); reader(3); reader(4);
+        writer(5); writer(6); writer(7); writer(8); writer(9);
+    }
+}

@@ -1,0 +1,49 @@
+
+const int true  = 1;
+const int false = 0;
+
+semaphore sem;
+
+int process_in_cs[5];
+
+atomic void print_cs(int n)
+{
+    int i, cnt;
+    cnt = 0;
+    cout << "P" << n << " : CS status [ ";
+    for (i = 0; i < 5; i++)
+    {
+        if (process_in_cs[i]) { cout << i << " "; cnt++; }
+        else                  { cout << "  "; }
+    }
+    cout << "]  <- " << cnt << " processes" << endl;
+}
+
+void process(int n)
+{
+    while (true)
+    {
+        wait(sem);
+        process_in_cs[n] = true;
+        print_cs(n);
+        process_in_cs[n] = false;
+        signal(sem);
+    }
+}
+
+main()
+{
+    int i;
+    for (i = 0; i < 5; i++)
+        process_in_cs[i] = false;
+    initialsem(sem, 3);
+
+    cobegin
+    {
+        process(0);
+        process(1);
+        process(2);
+        process(3);
+        process(4);
+    }
+}

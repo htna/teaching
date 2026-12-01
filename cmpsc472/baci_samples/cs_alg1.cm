@@ -1,0 +1,43 @@
+
+int turn = 0;
+
+void process0()
+{
+    while (1)
+    {
+        while (turn != 0);
+            // do nothing
+
+        cout << "p0 : ";
+        cout << "critical ";
+        cout << "section";
+        cout << endl;
+
+        turn = 1;
+    }
+}
+
+void process1()
+{
+    while (1)
+    {
+        while (turn != 1);
+            // do nothing
+
+        cout << "p 1: ";
+        cout << "critical ";
+        cout << "section";
+        cout << endl;
+
+        turn = 0;
+    }
+}
+
+main() 
+{ 
+    cobegin 
+    { 
+        process0(); process1();
+    } 
+    cout << " all finished " << endl; 
+}
