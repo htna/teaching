@@ -1,0 +1,26 @@
+Mother is making the meal.
+Mother is waiting for hayride.
+Mother is sitting at table.
+Mother is eating.
+Mother is done eating.
+Mother goes to read her book.
+Father is ready to give hayrides.
+Father gives hayride to ______________.
+Father is sitting at table.
+Father carves turkey.
+Father is eating.
+Father is done eating.
+Father excuses everyone from table.
+Father goes to watch football.
+Child _ is raking leaves.
+Child _ is waiting for hayride.
+Child _ is sitting at table.
+Child _ is eating.
+Child _ is done eating.
+Child _ goes out to play.
+Relative _ arrives.
+Relative _ is waiting for hayride.
+Relative _ is sitting at table.
+Relative _ is eating.
+Relative _ is done eating. 
+Relative _ goes home.
